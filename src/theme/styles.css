@@ -1,0 +1,259 @@
+/* =========================================================
+   Soft Pastel Light & Midnight Dark Theme — Beautified UI
+========================================================= */
+
+/* Smooth transitions */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  transition: 
+    background 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    opacity 0.25s ease;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, sans-serif;
+}
+
+/* =========================================================
+   🌸 LIGHT THEME — Soft Pastel
+========================================================= */
+body[data-theme="light"] {
+  --bg-start: #fdf2f8;  /* soft pink */
+  --bg-end: #e0f2fe;    /* soft sky */
+  --card-bg: rgba(255, 255, 255, 0.8);
+  --card-border: rgba(255, 255, 255, 0.45);
+
+  --text-main: #1f2937;
+  --text-muted: #6b7280;
+
+  --task-completed: #9ca3af;
+
+  --btn-primary-bg: #93c5fd;
+  --btn-primary-hover: #60a5fa;
+
+  --btn-secondary-border: #bfdcff;
+
+  --accent-soft: rgba(147, 197, 253, 0.35);
+
+  --shadow: rgba(0, 0, 0, 0.12);
+}
+
+/* =========================================================
+   🌙 DARK THEME — Midnight Pastel
+========================================================= */
+body[data-theme="dark"] {
+  --bg-start: #1e1b4b; 
+  --bg-end: #312e81;
+
+  --card-bg: rgba(255, 255, 255, 0.07);
+  --card-border: rgba(255, 255, 255, 0.12);
+
+  --text-main: #e5e7eb;
+  --text-muted: #c7d2fe;
+
+  --task-completed: #9ca3af;
+
+  --btn-primary-bg: #6366f1;
+  --btn-primary-hover: #818cf8;
+
+  --btn-secondary-border: #a5b4fc;
+
+  --accent-soft: rgba(165, 180, 252, 0.25);
+
+  --shadow: rgba(0, 0, 0, 0.45);
+}
+
+/* =========================================================
+   APP BACKGROUND
+========================================================= */
+body.app-body {
+  background: linear-gradient(160deg, var(--bg-start), var(--bg-end));
+  min-height: 100vh;
+  padding: 40px 0;
+  color: var(--text-main);
+}
+
+/* =========================================================
+   TODO CARD — centered, beautiful
+========================================================= */
+.container {
+  max-width: 750px !important;
+  margin: 0 auto;
+}
+
+.todo-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 22px;
+  padding: 32px !important;
+  backdrop-filter: blur(18px);
+  box-shadow: 0 25px 50px var(--shadow);
+}
+
+.todo-card h1 {
+  font-size: 2.3rem;
+  margin-bottom: 1.3rem;
+  font-weight: 700;
+}
+
+/* =========================================================
+   INPUT + ADD BUTTON ROW
+========================================================= */
+.todo-input {
+  flex: 1;
+  padding: 12px 16px;
+  font-size: 1rem;
+  border-radius: 10px;
+  border: 1px solid var(--btn-secondary-border);
+  background: rgba(255, 255, 255, 0.5);
+  font-weight: 500;
+}
+
+.todo-input::placeholder {
+  color: var(--text-muted);
+}
+
+.todo-input:focus {
+  outline: none;
+  border-color: var(--btn-primary-bg);
+  box-shadow: 0 0 8px var(--btn-primary-bg);
+}
+
+/* Add button */
+.btn-primary {
+  padding: 10px 22px !important;
+  border-radius: 10px !important;
+  font-size: 1rem !important;
+  background: var(--btn-primary-bg) !important;
+  border: none;
+}
+
+.btn-primary:hover {
+  background: var(--btn-primary-hover) !important;
+}
+
+/* =========================================================
+   FILTER BUTTONS
+========================================================= */
+.filters {
+  margin-top: 18px !important;
+}
+
+.btn-outline-secondary {
+  padding: 6px 16px;
+  font-size: 0.9rem;
+  border-radius: 8px;
+  border: 1px solid var(--btn-secondary-border);
+  color: var(--text-main);
+}
+
+.btn-outline-secondary:hover,
+.btn-outline-secondary.active {
+  background: var(--accent-soft);
+  border-color: var(--btn-primary-bg);
+}
+
+/* =========================================================
+   TASK LIST
+========================================================= */
+.task-list {
+  margin-top: 24px;
+}
+
+.list-group-item {
+  background: transparent !important;
+  border-bottom: 1px solid var(--card-border);
+  padding: 14px 4px;
+  font-size: 1.05rem;
+}
+
+/* Checkbox */
+.list-group-item input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin-right: 14px;
+}
+
+/* Completed task */
+.completed {
+  text-decoration: line-through;
+  color: var(--task-completed);
+}
+
+/* Delete button */
+.text-danger {
+  cursor: pointer;
+  opacity: 0.75;
+  transition: opacity 0.2s ease;
+  padding: 6px 12px;
+  background: rgba(255, 0, 0, 0.08);
+  border-radius: 8px;
+}
+
+.text-danger:hover {
+  opacity: 1;
+}
+
+/* =========================================================
+   THEME TOGGLE BUTTON
+========================================================= */
+.theme-toggle {
+  background: var(--btn-primary-bg);
+  margin-bottom: 10px;
+  border-radius: 10px;
+  padding: 8px 16px;
+}
+
+/* =========================================================
+   Spacing Fixes
+========================================================= */
+.task-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Dark mode filter button visibility fix */
+body[data-theme="dark"] .btn-outline-secondary {
+  background: rgba(255, 255, 255, 0.12);
+  color: #e5e7eb;
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+body[data-theme="dark"] .btn-outline-secondary.active {
+  background: rgba(147, 197, 253, 0.25);
+  border-color: #818cf8;
+  color: white;
+}
+/* =========================================================
+   DARK MODE – Filter Button Hover Effects
+========================================================= */
+
+body[data-theme="dark"] .btn-outline-secondary {
+  background: rgba(255, 255, 255, 0.10);
+  color: #e5e7eb;
+  border-color: rgba(255, 255, 255, 0.20);
+}
+
+/* Hover effect for filters in dark mode */
+body[data-theme="dark"] .btn-outline-secondary:hover {
+  background: rgba(147, 197, 253, 0.25); /* soft pastel blue */
+  border-color: #93c5fd;
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(147, 197, 253, 0.35);
+}
+
+/* Active (selected) filter styling */
+body[data-theme="dark"] .btn-outline-secondary.active {
+  background: rgba(147, 197, 253, 0.35);
+  border-color: #bfdbfe;
+  color: white;
+  box-shadow: 0 4px 14px rgba(147, 197, 253, 0.45);
+}
